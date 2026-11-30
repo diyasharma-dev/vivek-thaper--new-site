@@ -1,116 +1,256 @@
 <template>
-  <section id="community" class="py-16 sm:py-20 md:py-24 relative overflow-hidden bg-slate-50/70 border-b border-slate-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+  <section id="beyond" class="section-editorial bg-[#FAFAF8] scroll-mt-16">
+    <div class="wrap-editorial">
       
       <!-- Section Header -->
-      <div class="max-w-3xl mb-12 sm:mb-14 space-y-3">
-        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-slate-700 font-bold">
-          <span class="w-2 h-2 rounded-full bg-red-600"></span>
-          <span>Civic Leadership &amp; Service</span>
-        </div>
-        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-heading font-extrabold text-slate-900 tracking-normal leading-[1.3] sm:leading-[1.32] lg:leading-[1.35]">
-          Beyond Business: <span class="text-red-600">Civic Commitment</span> &amp; Community Care
-        </h2>
-        <blockquote class="text-sm sm:text-base text-slate-700 font-sans italic max-w-2xl pt-2 border-l-4 border-slate-900 bg-white/80 pl-4 py-2.5 rounded-r-xl shadow-2xs">
-          “You make a living by what you get. You make a life by what you give.”
-          <footer class="text-xs text-slate-600 font-mono font-bold mt-1.5 not-italic">
-            — Winston Churchill
-          </footer>
-        </blockquote>
+      <div v-reveal class="max-w-[680px] space-y-4 mb-12 sm:mb-14">
+        <span class="eyebrow">Beyond Business</span>
+        <h2 class="section-title">There's More to Life Than Work.</h2>
+        <p class="text-[16.5px] sm:text-[17.5px] leading-[1.65] text-[#666666]">
+          Business is a big part of my story, but it's far from the whole story.
+        </p>
       </div>
 
-      <!-- 3 Community Pillars Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-12">
+      <!-- 2x2 Editorial Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7 sm:gap-8">
         
-        <!-- Pillar 1: Underbridge Dog Run & NYC Parks -->
-        <div class="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="text-[10px] font-mono uppercase tracking-widest text-slate-500 font-bold">Urban Public Spaces</span>
-              <span class="text-xs font-mono font-bold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200">President</span>
+        <!-- Card 1: Dogs & Volunteering -->
+        <article v-reveal class="card-editorial overflow-hidden flex flex-col">
+          <div class="aspect-[4/3] bg-[#EAE6DF] border-b border-[#E2DED6] overflow-hidden">
+            <img 
+              src="/media/underbridge-dog-run.webp" 
+              alt="Dogs at the Underbridge Dog Run in Forest Hills"
+              class="w-full h-full object-cover object-center"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-7 sm:p-8 flex-grow flex flex-col justify-between space-y-5">
+            <div class="space-y-2.5">
+              <span class="block font-heading font-bold text-[12px] uppercase tracking-[0.12em] text-[#B9452A]">
+                Dogs &amp; Volunteering
+              </span>
+              <h3 class="font-heading font-extrabold text-[22px] sm:text-[24px] leading-[1.2] text-[#202020]">
+                Four legs, full schedule.
+              </h3>
+              <p class="text-[15.5px] leading-[1.65] text-[#666666]">
+                I'm a dog person, and my dog Lucy makes sure I don't forget it. I'm also president of the Underbridge Dog Run Volunteer Group.
+              </p>
             </div>
-            
-            <h3 class="text-base sm:text-lg font-heading font-bold text-slate-900 mb-2.5">Underbridge Dog Run &amp; NYC Parks</h3>
-            
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
-              As President of the <strong>Underbridge Dog Run Volunteer Group</strong>, Vivek is actively involved on the ground with the <em>NYC Parks Department</em>, <em>NYC Partnership for Parks</em>, and the <em>Department of Housing &amp; Development of New York</em> to preserve public urban spaces and maintain vibrant community hubs.
-            </p>
-          </div>
-
-          <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500 font-mono flex items-center justify-between">
-            <span>Civic Group</span>
-            <span class="text-slate-800 font-bold">NYC Parks Partner</span>
-          </div>
-        </div>
-
-        <!-- Pillar 2: Fraternal Affairs & Heritage -->
-        <div class="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="text-[10px] font-mono uppercase tracking-widest text-slate-500 font-bold">Heritage &amp; Mentorship</span>
-              <span class="text-xs font-mono font-bold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200">Board of Directors</span>
+            <div>
+              <button 
+                @click="activeModal = 'dogs'"
+                class="inline-flex items-center gap-1.5 font-heading font-bold text-[14.5px] text-[#B9452A] hover:text-[#202020] transition-colors cursor-pointer"
+              >
+                <span>More +</span>
+              </button>
             </div>
-            
-            <div class="flex items-center gap-3 mb-2.5">
-              <div class="w-9 h-9 rounded-lg bg-slate-900 flex items-center justify-center p-1 shrink-0 border border-slate-800">
-                <img src="/media/iota-nu-delta-crest.png" alt="Iota Nu Delta Crest" class="w-full h-full object-contain" />
-              </div>
-              <h3 class="text-base sm:text-lg font-heading font-bold text-slate-900">Iota Nu Delta Fraternal Board</h3>
+          </div>
+        </article>
+
+        <!-- Card 2: Community & NYC -->
+        <article v-reveal class="card-editorial overflow-hidden flex flex-col">
+          <div class="aspect-[4/3] bg-[#EAE6DF] border-b border-[#E2DED6] overflow-hidden">
+            <img 
+              src="/media/queens-unisphere.webp" 
+              alt="The Unisphere at Flushing Meadows–Corona Park in Queens"
+              class="w-full h-full object-cover object-center"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-7 sm:p-8 flex-grow flex flex-col justify-between space-y-5">
+            <div class="space-y-2.5">
+              <span class="block font-heading font-bold text-[12px] uppercase tracking-[0.12em] text-[#B9452A]">
+                Community &amp; NYC
+              </span>
+              <h3 class="font-heading font-extrabold text-[22px] sm:text-[24px] leading-[1.2] text-[#202020]">
+                Queens is home.
+              </h3>
+              <p class="text-[15.5px] leading-[1.65] text-[#666666]">
+                I like being useful close to home, whether that's keeping the neighborhood in good shape or showing up for local projects.
+              </p>
             </div>
-            
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
-              Serving on the National Board of Directors of <strong>Iota Nu Delta</strong>, the first South Asian fraternal organization in the United States. Providing structured collegiate mentorship, scholarship guidance, and cultural heritage leadership.
-            </p>
-          </div>
-
-          <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500 font-mono flex items-center justify-between">
-            <span>National Fraternity</span>
-            <span class="text-slate-800 font-bold">Est. 1994</span>
-          </div>
-        </div>
-
-        <!-- Pillar 3: Own My Mile -->
-        <div class="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="text-[10px] font-mono uppercase tracking-widest text-slate-500 font-bold">Queens Neighborhood</span>
-              <span class="text-xs font-mono font-bold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200">Grassroots</span>
+            <div>
+              <button 
+                @click="activeModal = 'community'"
+                class="inline-flex items-center gap-1.5 font-heading font-bold text-[14.5px] text-[#B9452A] hover:text-[#202020] transition-colors cursor-pointer"
+              >
+                <span>More +</span>
+              </button>
             </div>
-            
-            <h3 class="text-base sm:text-lg font-heading font-bold text-slate-900 mb-2.5">"Own My Mile" Queens Upkeep</h3>
-            
-            <blockquote class="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans italic border-l-2 border-slate-300 pl-3 py-1 mb-2">
-              "I care about my neighborhood and I find it necessary to work with local officials and neighbors to help upkeep the community."
-            </blockquote>
-
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
-              Grassroots community cleanups, merchant coordination, and direct partnership with borough officials to ensure Forest Hills streets and storefronts remain clean, inviting, and safe for all residents.
-            </p>
           </div>
+        </article>
 
-          <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500 font-mono flex items-center justify-between">
-            <span>Neighborhood Upkeep</span>
-            <span class="text-slate-800 font-bold">Forest Hills, Queens</span>
+        <!-- Card 3: South Asian Culture -->
+        <article v-reveal class="card-editorial overflow-hidden flex flex-col">
+          <div class="aspect-[4/3] bg-[#EAE6DF] border-b border-[#E2DED6] overflow-hidden">
+            <img 
+              src="/media/diwali-diya.webp" 
+              alt="A lit clay diya among other lamps at a temple"
+              class="w-full h-full object-cover object-center"
+              loading="lazy"
+            />
           </div>
-        </div>
+          <div class="p-7 sm:p-8 flex-grow flex flex-col justify-between space-y-5">
+            <div class="space-y-2.5">
+              <span class="block font-heading font-bold text-[12px] uppercase tracking-[0.12em] text-[#B9452A]">
+                South Asian Culture
+              </span>
+              <h3 class="font-heading font-extrabold text-[22px] sm:text-[24px] leading-[1.2] text-[#202020]">
+                Staying close to my roots.
+              </h3>
+              <p class="text-[15.5px] leading-[1.65] text-[#666666]">
+                Food, festivals, family, and community. Heritage is something I'd rather celebrate than just remember.
+              </p>
+            </div>
+            <div>
+              <button 
+                @click="activeModal = 'culture'"
+                class="inline-flex items-center gap-1.5 font-heading font-bold text-[14.5px] text-[#B9452A] hover:text-[#202020] transition-colors cursor-pointer"
+              >
+                <span>More +</span>
+              </button>
+            </div>
+          </div>
+        </article>
 
-      </div>
+        <!-- Card 4: Travel & Exploration (2-up split photo header) -->
+        <article v-reveal class="card-editorial overflow-hidden flex flex-col">
+          <div class="aspect-[4/3] bg-[#EAE6DF] border-b border-[#E2DED6] grid grid-cols-2 gap-0.5 overflow-hidden">
+            <img 
+              src="/media/travel-outdoors.webp" 
+              alt="Vivek outdoors during his trip across Asia"
+              class="w-full h-full object-cover object-top"
+              loading="lazy"
+            />
+            <img 
+              src="/media/travel-journal.webp" 
+              alt="Vivek on a boat and with friends during his travels"
+              class="w-full h-full object-cover object-center"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-7 sm:p-8 flex-grow flex flex-col justify-between space-y-5">
+            <div class="space-y-2.5">
+              <span class="block font-heading font-bold text-[12px] uppercase tracking-[0.12em] text-[#B9452A]">
+                Travel &amp; Exploration
+              </span>
+              <h3 class="font-heading font-extrabold text-[22px] sm:text-[24px] leading-[1.2] text-[#202020]">
+                New places, new people.
+              </h3>
+              <p class="text-[15.5px] leading-[1.65] text-[#666666]">
+                Discovering new places, meeting people, and finding inspiration outside the everyday routine.
+              </p>
+            </div>
+            <div>
+              <router-link 
+                to="/community"
+                class="inline-flex items-center gap-1.5 font-heading font-bold text-[14.5px] text-[#202020] hover:text-[#B9452A] transition-colors"
+              >
+                <span>All Civic &amp; Community Stories →</span>
+              </router-link>
+            </div>
+          </div>
+        </article>
 
-      <!-- Bottom Link -->
-      <div class="text-center">
-        <router-link 
-          to="/community" 
-          class="px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-heading font-bold text-xs border border-slate-200 shadow-2xs transition-all inline-flex items-center gap-2"
-        >
-          <span>Explore All Civic Initiatives</span>
-          <ArrowRight class="w-3.5 h-3.5 text-red-600 shrink-0" />
-        </router-link>
       </div>
 
     </div>
+
+    <!-- Story Detail Modal (Progressive Disclosure matching reference <dialog>) -->
+    <Teleport to="body">
+      <Transition name="fade">
+        <div 
+          v-if="activeModal"
+          class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#1B1A18]/70 backdrop-blur-sm"
+          @click.self="activeModal = null"
+        >
+          <div class="bg-[#FAFAF8] border border-[#E2DED6] rounded-[22px] max-w-lg w-full p-7 sm:p-9 shadow-2xl relative space-y-5">
+            <button 
+              @click="activeModal = null"
+              class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white border border-[#E2DED6] hover:border-[#202020] text-[#202020] flex items-center justify-center cursor-pointer transition-colors"
+              aria-label="Close modal"
+            >
+              <X class="w-4 h-4" />
+            </button>
+
+            <span class="eyebrow">{{ modalData[activeModal].eyebrow }}</span>
+            <h3 class="font-heading font-extrabold text-[26px] leading-[1.2] text-[#202020]">
+              {{ modalData[activeModal].title }}
+            </h3>
+            <div class="space-y-3 text-[15.5px] leading-[1.68] text-[#666666]">
+              <p v-for="para in modalData[activeModal].paragraphs" :key="para">
+                {{ para }}
+              </p>
+            </div>
+
+            <div class="pt-3 flex items-center justify-between border-t border-[#E2DED6]">
+              <router-link 
+                to="/community" 
+                @click="activeModal = null"
+                class="font-heading font-bold text-[14px] text-[#B9452A] hover:text-[#202020] transition-colors"
+              >
+                Explore full community page →
+              </router-link>
+              <button 
+                @click="activeModal = null"
+                class="px-5 py-2 rounded-full bg-[#202020] hover:bg-[#B9452A] text-white font-heading font-bold text-[13.5px] transition-colors cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      </Transition>
+    </Teleport>
+
   </section>
 </template>
 
 <script setup>
-import { ArrowRight } from 'lucide-vue-next'
+import { ref, onUnmounted } from 'vue'
+import { X } from 'lucide-vue-next'
+
+const activeModal = ref(null)
+
+const modalData = {
+  dogs: {
+    eyebrow: 'Dogs & Volunteering',
+    title: 'Good dogs deserve good spaces.',
+    paragraphs: [
+      'As president of the Underbridge Dog Run Volunteer Group, I work directly with the NYC Parks Department, Partnership for Parks, and city agencies to help keep neighborhood green spaces clean, safe, and welcoming.',
+      'And at home in Queens, Lucy is firmly in charge.'
+    ]
+  },
+  community: {
+    eyebrow: 'Community & NYC',
+    title: 'Showing up close to home.',
+    paragraphs: [
+      'Through Own My Mile, I work alongside local officials, business owners, and neighbors to help keep our Queens streets and community corridors in great shape.',
+      'I also volunteer my time mentoring New York City high school students exploring business, technology, and entrepreneurship.'
+    ]
+  },
+  culture: {
+    eyebrow: 'South Asian Culture',
+    title: 'Roots worth celebrating.',
+    paragraphs: [
+      'I serve on the National Board of Directors of Iota Nu Delta, the first South Asian fraternal organization in America.',
+      'From cultural celebrations and food to supporting collegiate leaders across the country, staying connected to heritage keeps everything grounded.'
+    ]
+  }
+}
+
+onUnmounted(() => {
+  activeModal.value = null
+})
 </script>
+
+<style scoped>
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+</style>

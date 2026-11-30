@@ -2,186 +2,296 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg: #FAFAF8;
+  --alt: #F3F1EC;
+  --card: #FFFFFF;
+  --media-mat: #EAE6DF;
+  --line: #E2DED6;
+  --ink: #202020;
+  --muted: #666666;
+  --accent: #E65C3A;
+  --accent-ink: #B9452A;
+  --dark-band: #1B1A18;
+  --nav-h: 72px;
+  --wrap: 1180px;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow: 0 1px 2px rgba(32, 32, 32, 0.04), 0 8px 24px rgba(32, 32, 32, 0.06);
+  --shadow-lg: 0 2px 4px rgba(32, 32, 32, 0.05), 0 18px 40px rgba(32, 32, 32, 0.10);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
     color-scheme: light;
-    background-color: #ffffff;
+    background-color: #FAFAF8;
     overflow-x: clip;
   }
 
   body {
-    background-color: #ffffff;
-    color: #0f172a;
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-color: #FAFAF8;
+    color: #202020;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
     -webkit-tap-highlight-color: transparent;
   }
 
+  @media (min-width: 640px) {
+    body {
+      font-size: 17px;
+    }
+  }
+
   a, button {
     touch-action: manipulation;
   }
 
-  /* Universal Modern Heading Defaults: Bold, Punchy, Contemporary */
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Outfit', 'Plus Jakarta Sans', -apple-system, sans-serif;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
     text-wrap: balance;
-    color: #0f172a;
-    line-height: 1.34;
+    color: #202020;
+    line-height: 1.15;
   }
 
-  /* Refined minimal scrollbar */
+  /* Minimal warm scrollbar */
   ::-webkit-scrollbar {
-    width: 6px;
+    width: 7px;
   }
   ::-webkit-scrollbar-track {
-    background: #f1f5f9;
+    background: #F3F1EC;
   }
   ::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
-    border-radius: 3px;
+    background: #CFC9BE;
+    border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #94a3b8;
+    background: #9E978B;
   }
 }
 
 @layer components {
-  /* Modern High-End Architectural Card with Warm Hover Glow */
-  .card-architectural {
-    background-color: #ffffff;
-    border: 1px solid rgba(15, 23, 42, 0.08);
-    border-radius: 1.25rem; /* 20px */
-    box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.02);
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Container width matching reference 1180px editorial grid */
+  .wrap-editorial {
+    width: 100%;
+    max-width: 1180px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
   }
-  .card-architectural:hover {
-    background-color: #ffffff;
-    border-color: rgba(239, 68, 68, 0.4);
-    box-shadow: 0 14px 30px -8px rgba(15, 23, 42, 0.08), 0 6px 16px -2px rgba(239, 68, 68, 0.12);
-    transform: translateY(-2px);
+  @media (min-width: 640px) {
+    .wrap-editorial {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
   }
 
-  /* Eyebrow Label Pill with red accent */
+  /* Section Vertical Rhythm */
+  .section-editorial {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+  @media (min-width: 768px) {
+    .section-editorial {
+      padding-top: 92px;
+      padding-bottom: 92px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .section-editorial {
+      padding-top: 112px;
+      padding-bottom: 112px;
+    }
+  }
+
+  /* Editorial Eyebrow with Terracotta Rule */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Manrope', system-ui, sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #B9452A;
+  }
+  .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 28px;
+    height: 2px;
+    background-color: #E65C3A;
+    flex-shrink: 0;
+  }
+  .eyebrow-dark {
+    color: #F08A6E;
+  }
+  .eyebrow-dark::before {
+    background-color: #F08A6E;
+  }
+
+  /* Editorial Section Title */
+  .section-title {
+    font-family: 'Manrope', system-ui, sans-serif;
+    font-weight: 800;
+    font-size: clamp(32px, 4.6vw, 54px);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: #202020;
+  }
+
+  /* Editorial Card Surface */
+  .card-editorial,
+  .card-architectural {
+    background-color: #FFFFFF;
+    border: 1px solid #E2DED6;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.25s ease;
+  }
+  .card-editorial:hover,
+  .card-architectural:hover {
+    border-color: #CFC8BC;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+  }
+
+  /* Pill Eyebrow Chip (used in tags/filters) */
   .eyebrow-label {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.35rem 0.85rem;
+    padding: 0.38rem 0.9rem;
     border-radius: 9999px;
-    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
-    border: 1px solid #fecaca;
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 0.6875rem; /* 11px */
+    background-color: #FFFFFF;
+    border: 1px solid #E2DED6;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.75rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #b91c1c;
-    box-shadow: 0 1px 2px rgba(239, 68, 68, 0.08);
+    color: #B9452A;
   }
 
-  /* High-Impact Vibrant Crimson Gradient Primary Button */
+  /* Primary Charcoal Pill Button -> Terracotta Hover */
   .btn-primary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.75rem 1.25rem;
+    padding: 13px 24px;
     max-width: 100%;
-    border-radius: 0.75rem; /* 12px */
-    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-    font-size: 0.875rem; /* 14px */
+    border-radius: 9999px;
+    font-family: 'Manrope', system-ui, sans-serif;
+    font-size: 15px;
     font-weight: 700;
     letter-spacing: -0.01em;
     text-align: center;
-    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-    color: #ffffff;
-    box-shadow: 0 4px 14px 0 rgba(239, 68, 68, 0.32);
+    background-color: #202020;
+    color: #FFFFFF;
+    border: 1.5px solid transparent;
+    box-shadow: 0 2px 8px rgba(32, 32, 32, 0.12);
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     cursor: pointer;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-  }
-  @media (min-width: 640px) {
-    .btn-primary {
-      padding: 0.75rem 1.45rem;
-      white-space: nowrap;
-    }
+    white-space: nowrap;
   }
   .btn-primary:hover {
-    background: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
-    box-shadow: 0 8px 24px 0 rgba(239, 68, 68, 0.45);
-    transform: translateY(-1.5px);
+    background-color: #B9452A;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(185, 69, 42, 0.24);
   }
   .btn-primary:active {
     transform: translateY(0);
   }
 
-  /* Secondary Outline / Frosted Button */
-  .btn-secondary {
+  /* Secondary Ghost Pill Button */
+  .btn-secondary,
+  .btn-ghost {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.75rem 1.25rem;
+    padding: 13px 24px;
     max-width: 100%;
-    border-radius: 0.75rem;
-    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-    font-size: 0.875rem;
-    font-weight: 600;
+    border-radius: 9999px;
+    font-family: 'Manrope', system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
     letter-spacing: -0.01em;
     text-align: center;
-    background-color: #ffffff;
-    color: #0f172a;
-    border: 1px solid #cbd5e1;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    background-color: transparent;
+    color: #202020;
+    border: 1.5px solid #202020;
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     cursor: pointer;
+    white-space: nowrap;
   }
-  @media (min-width: 640px) {
-    .btn-secondary {
-      padding: 0.75rem 1.45rem;
-      white-space: nowrap;
-    }
-  }
-  .btn-secondary:hover {
-    background-color: #fef2f2;
-    border-color: #fca5a5;
-    color: #b91c1c;
-    transform: translateY(-1.5px);
-    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.1);
+  .btn-secondary:hover,
+  .btn-ghost:hover {
+    background-color: #202020;
+    color: #FFFFFF;
+    transform: translateY(-2px);
   }
 
-  /* Form Input Field (16px on mobile to prevent iOS auto-zoom) */
+  /* Soft White Pill Chip */
+  .pill-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 10px 18px;
+    border-radius: 9999px;
+    background-color: #FFFFFF;
+    border: 1px solid #E2DED6;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #202020;
+    box-shadow: 0 1px 2px rgba(32, 32, 32, 0.04);
+    transition: all 0.2s ease;
+  }
+  .pill-chip:hover {
+    border-color: #202020;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+
+  /* Form Input Field */
   .form-input-field {
     width: 100%;
     min-width: 0;
-    padding: 0.8rem 1rem;
-    border-radius: 0.75rem;
-    background-color: #ffffff;
-    border: 1px solid #cbd5e1;
+    padding: 0.85rem 1.05rem;
+    border-radius: 12px;
+    background-color: #FAFAF8;
+    border: 1px solid #E2DED6;
     font-size: 1rem;
-    line-height: 1.4;
-    color: #0f172a;
+    line-height: 1.45;
+    color: #202020;
     transition: all 0.15s ease;
   }
   @media (min-width: 640px) {
     .form-input-field {
-      padding: 0.85rem 1.1rem;
-      font-size: 0.875rem;
+      font-size: 0.9375rem;
     }
   }
   .form-input-field::placeholder {
-    color: #94a3b8;
+    color: #8A857D;
   }
   .form-input-field:focus {
     outline: none;
-    border-color: #ef4444;
-    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+    background-color: #FFFFFF;
+    border-color: #B9452A;
+    box-shadow: 0 0 0 3px rgba(230, 92, 58, 0.15);
   }
 
   /* Hide scrollbars cleanly for horizontal pill bars */
@@ -193,47 +303,23 @@
     display: none;
   }
 
-  /* Vibrant Crimson Gradient Text Utilities */
   .gradient-text-brand {
-    background: linear-gradient(135deg, #b91c1c 0%, #dc2626 50%, #ef4444 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .gradient-text-blue {
-    background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #B9452A;
   }
 }
 
-/* Executive Headline Line Spacing - Guarantees Zero Collisions across all breakpoints */
 .hero-headline {
-  line-height: 1.32 !important;
-  letter-spacing: -0.01em !important;
-}
-
-@media (min-width: 640px) {
-  .hero-headline {
-    line-height: 1.35 !important;
-    letter-spacing: -0.01em !important;
-  }
-}
-
-@media (min-width: 1024px) {
-  .hero-headline {
-    line-height: 1.38 !important;
-    letter-spacing: -0.01em !important;
-  }
+  line-height: 1.12 !important;
+  letter-spacing: -0.025em !important;
 }
 
 /* ==========================================================================
-   Smooth Scroll Reveal & Dynamic Movement Animations
+   Smooth Scroll Reveal Animations
    ========================================================================== */
 .reveal {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
@@ -243,31 +329,22 @@
 }
 
 .reveal-delay-1 {
-  transition-delay: 0.1s;
+  transition-delay: 0.08s;
 }
-
 .reveal-delay-2 {
-  transition-delay: 0.2s;
+  transition-delay: 0.16s;
 }
-
 .reveal-delay-3 {
-  transition-delay: 0.3s;
+  transition-delay: 0.24s;
 }
-
 .reveal-delay-4 {
-  transition-delay: 0.4s;
+  transition-delay: 0.32s;
 }
 
-/* Ambient Slow Breathing & Floating Motion */
-@keyframes ambientDrift {
-  0%, 100% {
-    transform: translate(0, 0) scale(1);
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
-  50% {
-    transform: translate(14px, -10px) scale(1.05);
-  }
-}
-
-.animate-ambient {
-  animation: ambientDrift 12s ease-in-out infinite;
 }

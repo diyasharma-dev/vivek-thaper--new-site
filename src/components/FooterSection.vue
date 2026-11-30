@@ -1,143 +1,104 @@
 <template>
-  <footer class="bg-slate-950 border-t border-slate-800/90 pt-14 sm:pt-16 pb-12 relative overflow-hidden text-slate-300">
-    <!-- Warm subtle ambient glow in footer -->
-    <div class="absolute -bottom-24 -left-12 w-96 h-96 bg-gradient-to-tr from-red-500/10 via-amber-400/5 to-transparent rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute -top-24 right-0 w-80 h-80 bg-gradient-to-bl from-blue-600/10 to-transparent rounded-full blur-3xl pointer-events-none"></div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+  <footer class="bg-[#202020] text-[#F4F1EC] pt-16 sm:pt-20 pb-10 relative overflow-hidden">
+    <div class="wrap-editorial">
       
-      <div class="grid grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10 pb-10 sm:pb-12 border-b border-slate-800/80">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
         
-        <!-- Col 1 & 2: Brand & Bio (2 cols) -->
-        <div class="col-span-2 space-y-4">
-          <router-link to="/" class="flex items-center gap-3 group">
-            <!-- Razor-Sharp Vector Brand Logo -->
-            <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-700 p-1.5 flex items-center justify-center shadow-sm">
-              <svg viewBox="0 0 36 36" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M5 7L13 27H16.5L24.5 7H20.5L14.8 22.2L9 7H5Z" fill="#FFFFFF"/>
-                <path d="M16 10H30V13.5H25V27H21V13.5H16V10Z" fill="#DC2626"/>
-                <circle cx="28.5" cy="7.5" r="2" fill="#FBBF24"/>
-              </svg>
-            </div>
-            <div>
-              <span class="font-heading font-extrabold text-lg text-white group-hover:text-red-400 transition-colors">
-                Vivek Thapar
-              </span>
-              <p class="text-xs text-red-400 font-mono font-bold tracking-tight">
-                Founder &amp; CEO · Mirch Media NYC
-              </p>
-            </div>
+        <!-- Left: Brand & Essence (5 cols) -->
+        <div class="md:col-span-5 space-y-4">
+          <router-link to="/" class="inline-block font-heading font-extrabold text-[24px] tracking-[-0.03em] text-white">
+            Vivek Thapar<span class="text-[#E65C3A]">.</span>
           </router-link>
 
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-sm font-sans">
-            20+ years architecting digital marketing, high-performance web engineering, and enterprise project management. Based in Forest Hills, Queens, New York City.
+          <p class="text-[15px] text-[#CFCAC2] leading-relaxed max-w-sm">
+            Building businesses. Exploring the world. Staying connected.
+          </p>
+          <p class="text-[14px] text-[#9E978B]">
+            Forest Hills, Queens, New York City.
           </p>
 
-          <!-- Mirch Media Agency Logo -->
-          <div class="pt-2">
-            <a 
-              href="https://www.mirchmedia.com" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              class="inline-flex items-center px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-800 hover:border-red-400 transition-all shadow-xs group"
-              title="Mirch Media"
-            >
-              <img src="/media/mirch-logo.webp" alt="Mirch Media" class="h-5 w-auto object-contain group-hover:scale-105 transition-transform" />
-            </a>
+          <div class="pt-2 flex flex-wrap items-center gap-4 text-[13.5px] text-[#CFCAC2]">
+            <a href="tel:+17182074446" class="hover:text-white transition-colors">(718) 207-4446</a>
+            <span class="text-white/25">·</span>
+            <a href="mailto:vivek@mirchmedia.com" class="text-[#F08A6E] hover:underline">vivek@mirchmedia.com</a>
           </div>
+        </div>
 
-          <!-- Social Links -->
-          <div class="pt-2 flex items-center gap-2 text-slate-400">
+        <!-- Middle: Pages (3 cols) -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="text-[12px] font-heading font-bold uppercase tracking-[0.14em] text-[#9E978B]">Explore</h4>
+          <ul class="grid grid-cols-2 md:grid-cols-1 gap-y-2.5 gap-x-4 text-[14.5px] text-[#CFCAC2]">
+            <li><router-link to="/#story" class="hover:text-white transition-colors">My Story</router-link></li>
+            <li><router-link to="/about" class="hover:text-white transition-colors">About Vivek</router-link></li>
+            <li><router-link to="/services" class="hover:text-white transition-colors">What I Do</router-link></li>
+            <li><router-link to="/portfolio" class="hover:text-white transition-colors">Projects</router-link></li>
+            <li><router-link to="/community" class="hover:text-white transition-colors">Beyond Business</router-link></li>
+            <li><router-link to="/speaking" class="hover:text-white transition-colors">Speaking</router-link></li>
+            <li><router-link to="/blog" class="hover:text-white transition-colors">Journal</router-link></li>
+            <li><router-link to="/contact" class="hover:text-white transition-colors">Connect</router-link></li>
+          </ul>
+        </div>
+
+        <!-- Right: 2x2 Social Grid matching reference .f-social (4 cols) -->
+        <div class="md:col-span-4 space-y-3">
+          <h4 class="text-[12px] font-heading font-bold uppercase tracking-[0.14em] text-[#9E978B]">Follow Along</h4>
+          <div class="grid grid-cols-2 gap-4 pt-1">
             <a 
               href="https://www.linkedin.com/in/vivekthapar" 
               target="_blank" 
               rel="noopener noreferrer"
-              class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:border-red-400 flex items-center justify-center hover:text-white transition-all shadow-2xs"
-              title="LinkedIn Profile"
+              class="group block p-3.5 rounded-[14px] bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors"
             >
-              <Linkedin class="w-4 h-4" />
+              <span class="block font-heading font-bold text-[15px] text-white group-hover:text-[#F08A6E] transition-colors">LinkedIn</span>
+              <span class="block text-[12.5px] text-[#9E978B] mt-0.5">Professional profile</span>
             </a>
+
             <a 
-              href="https://x.com/mirchmedia" 
+              href="https://www.instagram.com/mirchi814/" 
               target="_blank" 
               rel="noopener noreferrer"
-              class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:border-red-400 flex items-center justify-center hover:text-white transition-all shadow-2xs"
-              title="Twitter / X"
+              class="group block p-3.5 rounded-[14px] bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors"
             >
-              <Twitter class="w-4 h-4" />
+              <span class="block font-heading font-bold text-[15px] text-white group-hover:text-[#F08A6E] transition-colors">Instagram</span>
+              <span class="block text-[12.5px] text-[#9E978B] mt-0.5">Personal profile</span>
             </a>
+
             <a 
-              href="https://instagram.com/mirchmedia" 
+              href="https://www.instagram.com/yomirchi/" 
               target="_blank" 
               rel="noopener noreferrer"
-              class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:border-red-400 flex items-center justify-center hover:text-white transition-all shadow-2xs"
-              title="Instagram"
+              class="group block p-3.5 rounded-[14px] bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors"
             >
-              <Instagram class="w-4 h-4" />
+              <span class="block font-heading font-bold text-[15px] text-white group-hover:text-[#F08A6E] transition-colors">YoMirchi</span>
+              <span class="block text-[12.5px] text-[#9E978B] mt-0.5">Instagram</span>
             </a>
+
             <a 
-              href="https://www.mirchmedia.com" 
+              href="https://www.instagram.com/keepitmirchi/" 
               target="_blank" 
               rel="noopener noreferrer"
-              class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:border-red-400 flex items-center justify-center hover:text-white transition-all shadow-2xs"
-              title="Mirch Media Agency"
+              class="group block p-3.5 rounded-[14px] bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors"
             >
-              <Globe class="w-4 h-4" />
+              <span class="block font-heading font-bold text-[15px] text-white group-hover:text-[#F08A6E] transition-colors">KeepItMirchi</span>
+              <span class="block text-[12.5px] text-[#9E978B] mt-0.5">Instagram</span>
             </a>
-          </div>
-        </div>
-
-        <!-- Col 3: Navigation Pages -->
-        <div>
-          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-200 font-bold mb-4">Navigation</h4>
-          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-400 font-sans">
-            <li><router-link to="/" class="hover:text-white transition-colors">Home</router-link></li>
-            <li><router-link to="/portfolio" class="hover:text-white transition-colors">Portfolio</router-link></li>
-            <li><router-link to="/about" class="hover:text-white transition-colors">About Vivek</router-link></li>
-            <li><router-link to="/services" class="hover:text-white transition-colors">Services</router-link></li>
-            <li><router-link to="/community" class="hover:text-white transition-colors">Community &amp; Civic</router-link></li>
-            <li><router-link to="/blog" class="hover:text-white transition-colors">Blog &amp; Articles</router-link></li>
-            <li><router-link to="/contact" class="hover:text-white transition-colors">Contact</router-link></li>
-          </ul>
-        </div>
-
-        <!-- Col 4: Core Capabilities -->
-        <div>
-          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-200 font-bold mb-4">Capabilities</h4>
-          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-400 font-sans">
-            <li><router-link to="/services" class="hover:text-white transition-colors">Website Development Management</router-link></li>
-            <li><router-link to="/services" class="hover:text-white transition-colors">Google Maps 3-Pack SEO</router-link></li>
-            <li><router-link to="/services" class="hover:text-white transition-colors">Digital Ad Campaigns</router-link></li>
-            <li><router-link to="/services" class="hover:text-white transition-colors">Sales Automation &amp; Logic</router-link></li>
-            <li><router-link to="/services" class="hover:text-white transition-colors">Project Management</router-link></li>
-            <li><router-link to="/portfolio" class="hover:text-white transition-colors">Client Portfolio</router-link></li>
-          </ul>
-        </div>
-
-        <!-- Col 5: Executive Office -->
-        <div class="col-span-2 lg:col-span-1">
-          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-200 font-bold mb-4">NYC Studio</h4>
-          <div class="space-y-2 text-xs sm:text-sm text-slate-400 font-sans">
-            <p class="text-white font-bold font-heading">Queens Headquarters</p>
-            <p class="text-slate-400">108-14 72nd Ave, Forest Hills, NY 11375</p>
-            <p><a href="tel:+17182074446" class="hover:text-red-400 font-mono text-slate-300 font-bold transition-colors">(718) 207-4446</a></p>
-            <p><a href="tel:+15169698550" class="hover:text-red-400 font-mono text-slate-300 font-bold transition-colors">(516) 969-8550</a></p>
-            <p class="pt-2"><a href="mailto:vivek@mirchmedia.com" class="hover:underline font-mono text-red-400 hover:text-red-300 font-bold break-all sm:break-normal transition-colors">vivek@mirchmedia.com</a></p>
           </div>
         </div>
 
       </div>
 
-      <!-- Copyright & Bottom Bar -->
-      <div class="pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-slate-500 font-sans text-center sm:text-left">
+      <!-- Bottom Bar -->
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#9E978B]">
         <div>
-          &copy; {{ new Date().getFullYear() }} Vivek Thapar · Founder &amp; CEO, Mirch Media. All rights reserved.
+          &copy; {{ new Date().getFullYear() }} Vivek Thapar. All Rights Reserved.
         </div>
-        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-6">
-          <router-link to="/contact" class="hover:text-slate-300 transition-colors">Schedule Consultation</router-link>
-          <span>·</span>
-          <span>Forest Hills, Queens, NYC</span>
-        </div>
+        <button 
+          @click="scrollToTop"
+          class="inline-flex items-center gap-1.5 text-[#CFCAC2] hover:text-white transition-colors cursor-pointer font-medium"
+        >
+          <span>Back to top</span>
+          <span aria-hidden="true">↑</span>
+        </button>
       </div>
 
     </div>
@@ -145,5 +106,7 @@
 </template>
 
 <script setup>
-import { Linkedin, Twitter, Instagram, Globe } from 'lucide-vue-next'
+const scrollToTop = () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
 </script>

@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen w-full overflow-x-clip bg-white text-slate-900 flex flex-col selection:bg-brand-500 selection:text-white">
+  <div class="min-h-screen w-full overflow-x-clip bg-[#FAFAF8] text-[#202020] flex flex-col selection:bg-[#E65C3A] selection:text-white">
     
     <!-- Navigation Bar -->
     <Navbar />
@@ -12,13 +12,11 @@
     <!-- Footer -->
     <FooterSection />
 
-    <!-- Global Video Modal Player -->
+    <!-- Global Video Lightbox Modal -->
     <VideoModal 
       :is-open="isVideoModalOpen" 
       @close="isVideoModalOpen = false" 
     />
-
-
 
   </div>
 </template>
